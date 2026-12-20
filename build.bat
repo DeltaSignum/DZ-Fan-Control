@@ -1,0 +1,6 @@
+@echo off
+setlocal
+cd /d "%~dp0"
+py -3 -m unittest -v || exit /b 1
+py -3 -m PyInstaller --clean --noconfirm --onefile --windowed --name DZ_Fan_Control --icon=fan.ico --add-data "fan.ico;." FAN_CONTROL_V2.py || exit /b 1
+echo Built dist\DZ_Fan_Control.exe

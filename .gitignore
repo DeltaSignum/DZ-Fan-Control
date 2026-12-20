@@ -1,0 +1,12 @@
+build/
+dist/
+presets/
+.venv/
+__pycache__/
+*.pyc
+*.spec
+*.exe
+*.gcode
+*.bgcode
+*.3mf
+*.stl
