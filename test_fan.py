@@ -69,3 +69,28 @@ class FanTest(unittest.TestCase):
                 FanControlApp.save_preset(app)
             ui.showerror.assert_not_called()
             self.assertNotIn("Overhangai", json.loads((app.presets_dir / "New.json").read_text()))
+
+    def test_top_solid_after_zero_fan(self):
+        data = (";LAYER_CHANGE\n;TYPE:Top solid infill\nG1 X1 E1\n"
+                ";LAYER_CHANGE\n;TYPE:Solid infill\nG1 X2 E2\n"
+                ";TYPE:Top solid infill\nM107\nG1 X3 E3\n")
+        fans = {"Solid infill": 0, "Top solid infill": 80}
+        flow = {"Solid infill": 107, "Top solid infill": 95}
+        result = process(io.StringIO(data), fans, flow, {1: 0}, {"matched": set()})
+        speeds = []
+        speed = None
+        for line in result:
+            if line.startswith("M107"):
+                speed = 0
+            elif line.startswith("M106 S"):
+                speed = int(line[6:])
+            elif line.startswith("G1"):
+                speeds.append(speed)
+        self.assertEqual(speeds, [0, 0, 204])
+
+    def test_top_solid_label_variation(self):
+        data = ";TYPE:Solid infill\nG1 X1 E1\n;TYPE:Top Solid  Infill\nG1 X2 E2\n"
+        fans = {"Solid infill": 0, "Top solid infill": 80}
+        flow = {"Solid infill": 107, "Top solid infill": 95}
+        result = "".join(process(io.StringIO(data), fans, flow, {}, {"matched": set()}))
+        self.assertIn("M221 S95\nM106 S204\nG1 X2 E2", result)

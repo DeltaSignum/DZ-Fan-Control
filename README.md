@@ -1,8 +1,12 @@
-# DZ Fan Control
+# DS Fan Control
 
-**A Delta Signum project**
+[Δ Delta Signum ↗](https://github.com/DeltaSignum) · Open Engineering
 
 A desktop tool for editing part cooling and flow in plain-text PrusaSlicer G-code. Developed for an Artillery Sidewinder X1 with Marlin. The interface is in English.
+
+## Air Loop for ABS
+
+[See the Air Loop diagram and design notes](docs/air-loop.md). This optional duct collects warm air immediately behind the nozzle tip and returns it from the front. The concept grew out of open-frame ABS printing experiments. DS Fan Control also works with a standard fan duct.
 
 ## Example
 
@@ -26,7 +30,7 @@ py -3 -m pip install "pyinstaller>=6.11,<7"
 .\build.bat
 ```
 
-The build runs the tests and creates `dist\DZ_Fan_Control.exe` with the fan icon. Copy your presets beside the executable if needed.
+The build runs the tests and creates `dist\DS_Fan_Control.exe` with the fan icon. Copy your presets beside the executable if needed.
 
 ## Scope and limitations
 

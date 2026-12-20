@@ -4,6 +4,7 @@ import json
 import re
 import sys
 import tempfile
+import webbrowser
 from pathlib import Path
 
 
@@ -19,7 +20,12 @@ def parse_layers(s):
             out[k]=v
     return out
 
+def feature_key(name):
+    return " ".join(name.split()).casefold()
+
+
 def process(f,fans,flow,rules,stats):
+    features = {feature_key(name): name for name in fans or {}}
     last=0
     for i,line in enumerate(f,1):
         if line.startswith('; DZ FAN v2'): raise ValueError('Use original G-code')
@@ -47,8 +53,8 @@ def process(f,fans,flow,rules,stats):
             forced=rules.get(n)
             if forced is not None: stats['matched'].add(n)
             yield line
-        elif fans and s.startswith(';TYPE:'):
-            name=s[6:].strip()
+        elif fans and s[:6].upper() == ';TYPE:':
+            name=features.get(feature_key(s[6:]))
             zone=fans.get(name)
             yield line
             if zone is not None:
@@ -72,7 +78,7 @@ def process(f,fans,flow,rules,stats):
 class FanControlApp:
     def __init__(self, root):
         self.root = root
-        self.root.title("DZ Fan Control 2.0 | PrusaSlicer")
+        self.root.title("DS Fan Control 2.0 | PrusaSlicer")
         icon = Path(__file__).with_name("fan.ico")
         if sys.platform == "win32" and icon.exists():
             self.root.iconbitmap(default=str(icon))
@@ -152,6 +158,25 @@ class FanControlApp:
         tk.Button(self.root, text="Select and process G-code", command=self.process_gcode,
                  height=2, font=('Arial', 12), bg='#4CAF50', fg='white').pack(pady=8)
 
+        credit = ttk.Frame(self.root)
+        credit.pack(pady=(0, 4))
+        link = tk.Label(credit, text="Δ Delta Signum ↗", cursor="hand2",
+                        fg="#006970", font=("Segoe UI", 9, "underline"), takefocus=True)
+        link.pack(side="left")
+        ttk.Label(credit, text=" · Open Engineering").pack(side="left")
+        for event in ("<Button-1>", "<Return>", "<space>"):
+            link.bind(event, self.open_project)
+
+    def open_project(self, event=None):
+        url = "https://github.com/DeltaSignum"
+        try:
+            if webbrowser.open_new_tab(url):
+                return
+        except (webbrowser.Error, OSError):
+            pass
+        messagebox.showinfo("Delta Signum", "Open this address in your browser:\n" + url,
+                            parent=self.root)
+
     def load_default_presets(self):
         default_presets = {
             "ABS": {
@@ -221,13 +246,16 @@ class FanControlApp:
             with open(self.presets_dir / f"{preset_name}.json", encoding='utf-8-sig') as f:
                 preset = json.load(f)
 
+            features = {feature_key(name): name for name in self.sliders}
             # Load fan settings
             for fan_type, value in preset.get("fan_settings", {}).items():
+                fan_type = features.get(feature_key(fan_type), fan_type)
                 if fan_type in self.sliders:
                     self.sliders[fan_type].set(value)
 
             # Load extrusion multipliers
             for fan_type, value in preset.get("extrusion_multipliers", {}).items():
+                fan_type = features.get(feature_key(fan_type), fan_type)
                 if fan_type in self.extrusion_multipliers:
                     self.extrusion_multipliers[fan_type].delete(0, tk.END)
                     self.extrusion_multipliers[fan_type].insert(0, value)
