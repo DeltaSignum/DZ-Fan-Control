@@ -30,6 +30,12 @@ To compare ducts, print the same small part with each setup. Keep filament, temp
 
 Keep the hotend heatsink fan independent. Check clearance around the heater block, bed, clips and printed part throughout travel. Use components rated for the temperatures they will encounter. Provide suitable ventilation for ABS fumes. The loop recirculates air locally and provides no filtration or exhaust.
 
+## Optional room-air inlet for filament changes
+
+If you often switch between filaments, a small opening in the return duct upstream of the blower could let you mix in cooler room air without changing the duct. A rotating sleeve with a matching hole could act as a manual control. Align the holes to admit more room air, or rotate the sleeve to cover the opening and favor recirculation.
+
+This idea has not been tested on the prototype. The sleeve position may also affect total airflow. If you try it, mark the positions that work for each filament and record them alongside your fan settings.
+
 ## Hardware license
 
 Copyright © 2026 Mindaugas Mickus / Delta Signum Lab
