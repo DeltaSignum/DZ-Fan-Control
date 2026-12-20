@@ -30,4 +30,12 @@ To compare ducts, print the same small part with each setup. Keep filament, temp
 
 Keep the hotend heatsink fan independent. Check clearance around the heater block, bed, clips and printed part throughout travel. Use components rated for the temperatures they will encounter. Provide suitable ventilation for ABS fumes. The loop recirculates air locally and provides no filtration or exhaust.
 
+## Hardware license
+
+Copyright © 2026 Mindaugas Mickus / Delta Signum Lab
+
+The Air Loop design documented in this file and the [diagram](air-loop.png) are licensed under the [CERN Open Hardware Licence Version 2 – Weakly Reciprocal](../LICENSES/CERN-OHL-W-2.0.txt) (SPDX `CERN-OHL-W-2.0`). The design is provided without warranty.
+
+[Air Loop source files](https://github.com/DeltaSignum/DZ-Fan-Control/tree/main/docs)
+
 [Back to DS Fan Control](../README.md)

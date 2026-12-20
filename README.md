@@ -44,6 +44,13 @@ Enter `1-2:0, 3-4:50` to turn part cooling off for the first two layers, then se
 
 The project creator developed the concept, designed the printing workflow and tested the results. DeepSeek, Copilot and ChatGPT helped write and debug the code. Version 2 combines feature controls and layer overrides in one application.
 
+## Licenses
+
+Copyright © 2026 Mindaugas Mickus / Delta Signum Lab
+
+- **DS Fan Control** uses the [MIT License](LICENSE) for the application code, tests, build script and software documentation. When redistributing the software, include the copyright and permission notice. Bundled third-party components retain their own licenses.
+- **Air Loop** uses [CERN-OHL-W-2.0](LICENSES/CERN-OHL-W-2.0.txt) for the [hardware design notes](docs/air-loop.md) and [diagram](docs/air-loop.png). This hardware license applies only to those two files.
+
 ## For developers
 
 To run from source, use Python 3.10+ with Tkinter and the Python launcher. Run `py -3 FAN_CONTROL_V2.py`.
